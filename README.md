@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/MJKWoolnough/gotypes/actions/workflows/go-checks.yml/badge.svg)](https://github.com/MJKWoolnough/gotypes/actions)
 [![Go Reference](https://pkg.go.dev/badge/vimagination.zapto.org/gotypes.svg)](https://pkg.go.dev/vimagination.zapto.org/gotypes)
-[![Go Report Card](https://goreportcard.com/badge/vimagination.zapto.org/gotypes)](https://goreportcard.com/report/vimagination.zapto.org/gotypes)
 
 --
     import "vimagination.zapto.org/gotypes"

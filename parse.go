@@ -82,8 +82,8 @@ func splitPath(path string) iter.Seq2[string, string] {
 }
 
 func hasSubdir(root, dir string) (string, bool) {
-	if strings.HasPrefix(dir, root) {
-		return strings.TrimPrefix(dir, root), true
+	if after, ok := strings.CutPrefix(dir, root); ok {
+		return after, true
 	}
 
 	return "", false
@@ -236,11 +236,11 @@ func (m *moduleDetails) Resolve(importURL string) *importDetails {
 	for url, mod := range m.Imports {
 		if url == importURL {
 			return &importDetails{Base: mod.Path, Version: mod.Version, Path: "."}
-		} else if strings.HasPrefix(importURL, url) {
-			base := strings.TrimPrefix(importURL, url)
+		} else if after, ok := strings.CutPrefix(importURL, url); ok {
+			base := after
 
-			if strings.HasPrefix(base, "/") {
-				return &importDetails{Base: mod.Path, Version: mod.Version, Path: strings.TrimPrefix(base, "/")}
+			if after, ok := strings.CutPrefix(base, "/"); ok {
+				return &importDetails{Base: mod.Path, Version: mod.Version, Path: after}
 			}
 		}
 	}

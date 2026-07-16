@@ -233,7 +233,7 @@ func TestTypes(t *testing.T) {
 		t.Fatal("expecting struct type")
 	}
 
-	typ := reflect.TypeOf(moduleDetails{})
+	typ := reflect.TypeFor[moduleDetails]()
 
 	if str.NumFields() != typ.NumField() {
 		t.Errorf("expecting %d fields, got %d", typ.NumField(), str.NumFields())

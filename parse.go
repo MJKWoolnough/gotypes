@@ -1,5 +1,5 @@
 // Package gotypes provides a helper function to parse Go types from source code.
-package gotypes // import "vimagination.zapto.org/gotypes"
+package gotypes
 
 import (
 	"archive/zip"
